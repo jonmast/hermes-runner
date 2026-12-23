@@ -30,7 +30,8 @@ install -m 0644 -o root -g root "$KEY_DIR/authorized_keys" "$STATE/authorized_ke
 
 # The image's hermes user is 10000; the gateway runs it as $RUN_UID.
 if [ "$(id -g hermes)" != "$RUN_GID" ]; then groupmod -o -g "$RUN_GID" hermes; fi
-if [ "$(id -u hermes)" != "$RUN_UID" ]; then usermod -o -u "$RUN_UID" -g "$RUN_GID" hermes; fi
+# -d /nonexistent: hermes's home is the data volume; without it usermod walks the whole volume.
+if [ "$(id -u hermes)" != "$RUN_UID" ]; then usermod -o -u "$RUN_UID" -g "$RUN_GID" -d /nonexistent hermes; fi
 
 profiles=(default)
 if [ -d "$DATA/profiles" ]; then

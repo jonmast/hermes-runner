@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM docker.io/nousresearch/hermes-agent:v1.0.0@sha256:0e964bd756f03328d591d12e5457259fdc494f014defc800dfe36798f9d392a8
+FROM docker.io/nousresearch/hermes-agent:v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
